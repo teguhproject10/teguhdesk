@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeguhDesk</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+    --rail:#171B26;
+    --rail-line:#2A2F3D;
+    --rail-text:#E7E9EE;
+    --rail-text-soft:#8B93A6;
+
+    --paper:#EEF1F4;
+    --surface:#FFFFFF;
+    --line:#DCE1E8;
+    --text:#1A2130;
+    --text-soft:#5C6478;
+
+    --amber:#E39B3C;
+    --amber-deep:#B9781F;
+    --amber-ink:#231502;
+    --teal:#2C9C86;
+    --coral:#E2503D;
+    --blue:#3568B0;
+
+    --font-display:'Space Grotesk',Arial,sans-serif;
+    --font-body:'Inter',Arial,sans-serif;
+    --font-mono:'JetBrains Mono',Consolas,monospace;
+
+    --radius:8px;
+}
+
+body.dark{
+    --paper:#12151D;
+    --surface:#1B2029;
+    --line:#2A2F3B;
+    --text:#E7E9EE;
+    --text-soft:#9BA3B4;
+    --amber:#F0AE4E;
+    --teal:#37AF98;
+    --coral:#EB6552;
+    --blue:#5F8FD1;
+}
+
+*{box-sizing:border-box;}
+
+body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--text);
+    margin:0;
+    transition:.2s background,.2s color;
+}
+
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.01em;}
+
+.eyebrow{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber-deep);
+    margin-bottom:6px;
+}
+body.dark .eyebrow{color:var(--amber);}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    color:var(--text-soft);
+    margin-bottom:6px;
+}
+
+input,select,textarea{
+    width:100%;
+    font-family:var(--font-body);
+    font-size:14px;
+    padding:11px 12px;
+    margin-bottom:15px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:var(--surface);
+    color:var(--text);
+}
+input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--amber);
+    box-shadow:0 0 0 3px rgba(227,155,60,.25);
+}
+textarea{min-height:80px;resize:vertical;}
+
+/* ============ BUTTONS ============ */
+button{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    border:none;
+    padding:11px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.15s background,.15s transform,.15s border-color;
+}
+button:active{transform:scale(.98);}
+
+.btn-primary{background:var(--amber);color:var(--amber-ink);}
+.btn-primary:hover{background:var(--amber-deep);color:#fff;}
+
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--text-soft);}
+
+.btn-danger{background:var(--coral);color:#fff;}
+.btn-danger:hover{background:#c43f2e;}
+
+.btn-danger-outline{background:transparent;color:var(--coral);border:1px solid var(--coral);}
+.btn-danger-outline:hover{background:var(--coral);color:#fff;}
+
+.btn-warn{background:var(--amber);color:var(--amber-ink);}
+.btn-warn:hover{background:var(--amber-deep);color:#fff;}
+
+.full{width:100%;}
+
+/* ============ AUTH SHELL ============ */
+.auth-shell{
+    display:flex;
+    min-height:100vh;
+    background:var(--paper);
+}
+.auth-visual{
+    flex:1.1;
+    background:var(--rail);
+    color:var(--rail-text);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:60px;
+    position:relative;
+    overflow:hidden;
+}
+.auth-visual .stub{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--amber);
+    color:var(--amber-ink);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.1em;
+    padding:6px 14px;
+    border-radius:20px;
+    width:fit-content;
+    margin-bottom:26px;
+}
+.auth-visual h1{
+    font-size:44px;
+    line-height:1.05;
+    margin-bottom:16px;
+}
+.auth-visual p{
+    color:var(--rail-text-soft);
+    font-size:15px;
+    max-width:360px;
+    line-height:1.6;
+}
+.auth-visual .ticket-row{
+    display:flex;
+    gap:14px;
+    margin-top:44px;
+}
+.mini-stub{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--rail-text-soft);
+    border:1px dashed var(--rail-line);
+    border-radius:6px;
+    padding:10px 12px;
+}
+.mini-stub b{display:block;color:var(--rail-text);font-size:18px;font-family:var(--font-display);}
+
+.auth-panel{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+.auth-card{
+    width:100%;
+    max-width:360px;
+}
+.auth-card h1{font-size:26px;margin-bottom:6px;}
+.auth-sub{color:var(--text-soft);font-size:14px;margin:0 0 26px 0;}
+
+/* ============ APP SHELL ============ */
+#app{display:none;}
+.app-shell{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:230px;
+    flex-shrink:0;
+    background:var(--rail);
+    color:var(--rail-text);
+    display:flex;
+    flex-direction:column;
+    padding:22px 16px;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding-bottom:20px;
+    margin-bottom:16px;
+    border-bottom:1px solid var(--rail-line);
+}
+.brand-mark{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:14px;
+    background:var(--amber);
+    color:var(--amber-ink);
+    width:34px;height:34px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+}
+.brand-mark::after{
+    content:"";
+    position:absolute;
+    bottom:-2px;left:50%;
+    transform:translateX(-50%);
+    width:18px;height:4px;
+    background-image:radial-gradient(circle,var(--rail) 1.6px,transparent 1.8px);
+    background-size:6px 4px;
+    background-repeat:repeat-x;
+}
+.brand-text{font-family:var(--font-display);font-size:16px;font-weight:600;}
+.brand-text b{color:var(--amber);}
+
+nav.side-nav{display:flex;flex-direction:column;gap:4px;flex:1;}
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:transparent;
+    color:var(--rail-text-soft);
+    text-align:left;
+    font-weight:500;
+    padding:10px 12px;
+    border-radius:6px;
+}
+.nav-item:hover{background:var(--rail-line);color:var(--rail-text);}
+.nav-item.active{background:var(--rail-line);color:#fff;border-left:3px solid var(--amber);}
+
+.sidebar-foot{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--rail-line);}
+.theme-toggle{background:var(--rail-line)!important;color:var(--rail-text);}
+.theme-toggle:hover{background:#39404f!important;}
+.btn-logout{background:transparent;color:var(--coral);border:1px solid var(--rail-line);}
+.btn-logout:hover{border-color:var(--coral);}
+
+.main{flex:1;padding:36px 40px;min-width:0;}
+.page-head{margin-bottom:22px;}
+
+.card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    margin-bottom:20px;
+}
+.card-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:16px;
+}
+
+/* ============ DASHBOARD ============ */
+.stat-hero{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 22px 26px;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+.stat-hero::before{
+    content:"";
+    position:absolute;top:0;left:0;right:0;height:8px;
+    background:var(--amber);
+    -webkit-mask-image:radial-gradient(circle at 6px 4px, transparent 4px, black 4.5px);
+    mask-image:radial-gradient(circle at 6px 4px, transparent 4px, black 4.5px);
+    -webkit-mask-size:12px 8px; mask-size:12px 8px;
+    -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+}
+.stat-label{color:var(--text-soft);font-size:13px;font-weight:500;}
+.stat-number{font-family:var(--font-display);font-size:52px;font-weight:700;color:var(--text);margin-top:4px;}
+
+.stat-grid{display:flex;gap:16px;flex-wrap:wrap;}
+.stat-card{
+    flex:1;min-width:180px;
+    display:flex;align-items:center;gap:14px;
+    padding:18px 20px;
+    border-radius:var(--radius);
+    color:#fff;
+    position:relative;
+}
+.stat-card::before,.stat-card::after{
+    content:"";
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;
+    background:var(--paper);
+    border-radius:50%;
+}
+.stat-card::before{left:-8px;}
+.stat-card::after{right:-8px;}
+.stat-icon{font-size:26px;}
+.stat-card b{font-family:var(--font-display);font-size:15px;}
+.stat-card span.count{display:block;font-family:var(--font-mono);font-size:20px;font-weight:600;}
+.high-box{background:var(--coral);}
+.medium-box{background:var(--amber-deep);}
+.low-box{background:var(--teal);}
+
+/* ============ FORM ROW ============ */
+.form-row{display:flex;gap:15px;align-items:flex-start;}
+.form-group{flex:1;}
+.form-group select,.form-group input{margin:0 0 15px 0;}
+
+/* ============ TABLE ============ */
+table{width:100%;border-collapse:collapse;}
+th{
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+}
+td{padding:14px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+
+.ticket-id{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:5px;
+}
+
+.ticket-text{max-width:260px;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;line-height:1.4;}
+.ticket-title{font-weight:600;display:block;margin-bottom:3px;}
+.ticket-desc{color:var(--text-soft);font-size:12px;display:block;}
+
+.badge{
+    padding:4px 10px;
+    border-radius:20px;
+    color:#fff;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.03em;
+}
+.low{background:var(--teal);}
+.medium{background:var(--amber-deep);}
+.high{background:var(--coral);}
+
+.status{
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:4px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    border:1.5px dashed currentColor;
+    transform:rotate(-1.5deg);
+    background:transparent;
+}
+.open{color:var(--blue);}
+.progress{color:var(--amber-deep);}
+.closed{color:var(--teal);}
+body.dark .progress{color:var(--amber);}
+
+.row-actions{display:flex;justify-content:flex-start;align-items:center;gap:6px;flex-wrap:nowrap;}
+.row-actions button{padding:7px 12px;font-size:12px;}
+
+/* ============ ASSIGNEE AVATAR ============ */
+.avatar-name{display:flex;align-items:center;gap:10px;}
+.avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--rail);color:var(--amber);
+    font-family:var(--font-display);font-weight:600;font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+}
+
+hr{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+    .auth-visual{display:none;}
+    .app-shell{flex-direction:column;}
+    .sidebar{
+        width:100%;height:auto;position:relative;
+        flex-direction:row;align-items:center;
+        padding:14px 16px;overflow-x:auto;
+    }
+    .brand{border-bottom:none;padding-bottom:0;margin-bottom:0;margin-right:16px;}
+    nav.side-nav{flex-direction:row;flex:none;}
+    .sidebar-foot{flex-direction:row;border-top:none;padding-top:0;margin-left:auto;}
+    .main{padding:22px 16px;}
+    .ticket-text{max-width:160px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="auth-shell">
+    <div class="auth-visual">
+        <span class="stub">● TEGUHDESK — V.1.6</span>
+        <h1>Every ticket has<br>a home.</h1>
+        <p>Log tickets, route them to the right person, and watch the queue clear — one stamped status at a time.</p>
+        <div class="ticket-row">
+            <div class="mini-stub">Open<b>—</b></div>
+            <div class="mini-stub">In Progress<b>—</b></div>
+            <div class="mini-stub">Closed<b>—</b></div>
+        </div>
+    </div>
+    <div class="auth-panel">
+        <div class="auth-card">
+            <span class="eyebrow">Sign in</span>
+            <h1>Welcome back</h1>
+            <p class="auth-sub">Enter your details to open the queue.</p>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="e.g. teguh">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6">
+
+            <button onclick="login()" class="btn-primary full">Sign In</button>
+            <br><br>
+            <button onclick="showRegister()" class="btn-ghost full">Create an account</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- REGISTER -->
+<div id="registerPage" class="auth-shell" style="display:none;">
+    <div class="auth-visual">
+        <span class="stub">● TEGUHDESK — V.1.6</span>
+        <h1>Join the<br>dispatch desk.</h1>
+        <p>Create an account to start logging and tracking tickets for your team.</p>
+    </div>
+    <div class="auth-panel">
+        <div class="auth-card">
+            <span class="eyebrow">Register</span>
+            <h1>Create account</h1>
+            <p class="auth-sub">It only takes a minute.</p>
+
+            <label for="regUsername">Username</label>
+            <input type="text" id="regUsername" placeholder="Choose a username">
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Minimum 6 characters">
+
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Re-type your password">
+
+            <button onclick="register()" class="btn-primary full">Register</button>
+            <br><br>
+            <button onclick="backLogin()" class="btn-ghost full">Back to Login</button>
+        </div>
+    </div>
+</div>
+
+<!-- APLIKASI -->
+<div id="app">
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">TD</span>
+            <div class="brand-text">Teguh<b>Desk</b></div>
+        </div>
+
+        <nav class="side-nav">
+            <button class="nav-item" onclick="showDashboard()">📊 Dashboard</button>
+            <button class="nav-item" onclick="showCreate()">➕ Create Ticket</button>
+            <button class="nav-item" onclick="showTicketList()">📋 Ticket List</button>
+            <button class="nav-item" onclick="showArchive()">📦 Archive</button>
+            <button class="nav-item" onclick="showAssignee()">👥 Manage Assignee</button>
+        </nav>
+
+        <div class="sidebar-foot">
+            <button id="darkBtn" class="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button onclick="logout()" class="btn-logout">⏻ Logout</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div id="dashboardPage">
+            <div class="page-head">
+                <span class="eyebrow">Overview</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="stat-hero">
+                <span class="stat-label">Total tickets in queue</span>
+                <div class="stat-number"><span id="totalTicket">0</span></div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card high-box">
+                    <div class="stat-icon">🔴</div>
+                    <div><b>High</b><span class="count"><span id="highTicket">0</span> task</span></div>
+                </div>
+                <div class="stat-card medium-box">
+                    <div class="stat-icon">🟡</div>
+                    <div><b>Medium</b><span class="count"><span id="mediumTicket">0</span> task</span></div>
+                </div>
+                <div class="stat-card low-box">
+                    <div class="stat-icon">🟢</div>
+                    <div><b>Low</b><span class="count"><span id="lowTicket">0</span> task</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ticketPage" style="display:none;">
+
+            <div class="card">
+                <span class="eyebrow">New</span>
+                <h2 style="margin-bottom:16px;">Create Task</h2>
+
+                <label for="title">Title</label>
+                <input id="title" placeholder="What's the issue?">
+
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Add any helpful detail..."></textarea>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assignee">Assign To</label>
+                        <select id="assignee"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate">
+                    </div>
+                </div>
+
+                <button id="saveBtn" onclick="addTicket()" class="btn-primary">➕ Create Ticket</button>
+            </div>
+
+        </div>
+
+        <div id="ticketListPage" style="display:none;">
+
+            <div class="card">
+                <div class="card-head">
+                    <h2>Ticket List</h2>
+                    <button onclick="archiveAllTickets()" class="btn-danger-outline">📦 Archive All</button>
+                </div>
+
+                <input type="text" id="ticketSearchNumber" placeholder="🔍 Search by ticket number (e.g. TCK-003 or 3)..." oninput="render()" style="margin-bottom:16px;">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Priority</th>
+                            <th>Assign To</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div id="assigneePage" style="display:none;">
+
+            <div class="card">
+                <span class="eyebrow">Team</span>
+                <h2 style="margin-bottom:16px;">Manage Assignee</h2>
+
+                <input id="newAssignee" placeholder="Person Name">
+                <button id="assigneeBtn" onclick="addAssignee()" class="btn-primary">➕ Add Person</button>
+
+                <hr>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assigneeTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div id="archivePage" style="display:none;">
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <span class="eyebrow">Archived</span>
+                        <h2>Archive</h2>
+                    </div>
+                    <button onclick="deleteAllArchivedTickets()" class="btn-danger">🗑️ Delete All</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Priority</th>
+                            <th>Assign To</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="archiveTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+</div>
+
+<script>
+
+let tickets=[];
+let editIndex=-1;
+let editAssigneeIndex=-1;
+
+let assignees = [
+    "Teguh",
+    "Iwan",
+    "Elgin",
+    "Sebastian",
+    "Anugrah"
+];
+
+let users=[
+    {
+        username:"teguh",
+        password:"teguh123"
+    }
+];
+
+function addTicket(){
+
+
+const title=document.getElementById("title").value;
+
+const desc=document.getElementById("description").value;
+
+const priority=document.getElementById("priority").value;
+
+const assignee=document.getElementById("assignee").value;
+
+const dueDate = document.getElementById("dueDate").value;
+
+if(title==""){
+alert("Title required");
+return;
+}
+
+if(editIndex>=0){
+tickets[editIndex].title=title;
+tickets[editIndex].desc=desc;
+tickets[editIndex].priority=priority;
+tickets[editIndex].assignee=assignee;
+tickets[editIndex].dueDate=dueDate;
+editIndex=-1;
+document.querySelector('#ticketPage .card button').innerText='Create Ticket';
+}else{
+tickets.push({
+    id:tickets.length+1,
+    title,
+    desc,
+    priority,
+    assignee,
+    dueDate,
+    status:"Open"
+});
+}
+
+document.getElementById("title").value="";
+document.getElementById("description").value="";
+document.getElementById("dueDate").value="";
+
+    render();updateDashboard();showTicketList();
+}
+
+function loadAssignee(){
+
+    const select = document.getElementById("assignee");
+
+    select.innerHTML = "";
+
+    assignees.forEach(function(person){
+
+        select.innerHTML += `
+            <option value="${person}">
+                ${person}
+            </option>
+        `;
+
+    });
+
+}   
+
+
+function nextStatus(status){
+
+if(status=="Open") return "In Progress";
+
+if(status=="In Progress") return "Closed";
+
+return "Open";
+
+}
+
+function render(){
+
+const table=document.getElementById("ticketTable");
+
+table.innerHTML="";
+
+const searchBox=document.getElementById("ticketSearchNumber");
+
+const query=(searchBox?searchBox.value:"").trim().toLowerCase().replace(/^tck-?/,"");
+
+let found=0;
+
+for(let index=tickets.length-1; index>=0; index--){
+
+const ticket=tickets[index];
+
+if(ticket.archived) continue;
+
+const ticketCode=`TCK-${String(ticket.id).padStart(3,'0')}`;
+
+if(query!="" && !String(ticket.id).includes(query) && !ticketCode.toLowerCase().includes(query)) continue;
+
+found++;
+
+let priorityClass=ticket.priority.toLowerCase();
+
+let statusClass="open";
+
+if(ticket.status=="In Progress")
+statusClass="progress";
+
+if(ticket.status=="Closed")
+statusClass="closed";
+
+table.innerHTML+=`
+<tr>
+
+<td><span class="ticket-id">${ticketCode}</span></td>
+
+<td class="ticket-text">
+<span class="ticket-title">${ticket.title}</span>
+<span class="ticket-desc">${ticket.desc}</span>
+</td>
+
+<td>
+<span class="badge ${priorityClass}">
+${ticket.priority}
+</span>
+</td>
+
+<td>
+${ticket.assignee}
+</td>
+
+<td>
+${ticket.dueDate || "-"}
+</td>
+
+<td>
+<span class="status ${statusClass}">
+${ticket.status}
+</span>
+</td>
+
+<td>
+<div class="row-actions">
+<button onclick="changeStatus(${index})" class="btn-ghost">Next Status</button>
+<button onclick="editTicket(${index})" class="btn-warn">Edit</button>
+<button onclick="archiveTicket(${index})" class="btn-danger-outline">📦 Archive</button>
+</div>
+</td>
+
+</tr>
+`;
+
+}
+
+if(found===0){
+table.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--text-soft);padding:24px;">${query!=""?"Nomor ticket tidak ditemukan.":"Belum ada ticket."}</td></tr>`;
+}
+
+}
+
+
+function editTicket(index){
+showCreate();
+const t=tickets[index];
+editIndex=index;
+title.value=t.title;
+description.value=t.desc;
+priority.value=t.priority;
+assignee.value=t.assignee;
+dueDate.value=t.dueDate;
+document.getElementById('saveBtn').innerText='💾 Update Ticket';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changeStatus(index){
+
+tickets[index].status=nextStatus(tickets[index].status);
+
+render();updateDashboard();
+
+}
+
+function archiveTicket(index){
+
+    tickets[index].archived=true;
+
+    render();updateDashboard();
+
+}
+
+function restoreTicket(index){
+
+    tickets[index].archived=false;
+
+    render();updateDashboard();renderArchive();
+
+}
+
+function deleteTicketPermanently(index){
+
+    let konfirmasi = confirm("Hapus ticket ini secara permanen? Tindakan ini tidak bisa dibatalkan.");
+
+    if(konfirmasi){
+
+        tickets.splice(index,1);
+
+        // Perbarui nomor ID
+        tickets.forEach(function(ticket,i){
+            ticket.id=i+1;
+        });
+
+        render();updateDashboard();renderArchive();
+
+    }
+
+}
+
+function renderArchive(){
+
+    const table=document.getElementById("archiveTable");
+
+    table.innerHTML="";
+
+    const archived=tickets.filter(t=>t.archived);
+
+    if(archived.length===0){
+        table.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--text-soft);padding:24px;">Belum ada ticket yang diarsipkan.</td></tr>`;
+        return;
+    }
+
+    tickets.forEach((ticket,index)=>{
+
+        if(!ticket.archived) return;
+
+        let priorityClass=ticket.priority.toLowerCase();
+
+        let statusClass="open";
+
+        if(ticket.status=="In Progress")
+        statusClass="progress";
+
+        if(ticket.status=="Closed")
+        statusClass="closed";
+
+        table.innerHTML+=`
+<tr>
+
+<td><span class="ticket-id">TCK-${String(ticket.id).padStart(3,'0')}</span></td>
+
+<td class="ticket-text">
+<span class="ticket-title">${ticket.title}</span>
+<span class="ticket-desc">${ticket.desc}</span>
+</td>
+
+<td>
+<span class="badge ${priorityClass}">
+${ticket.priority}
+</span>
+</td>
+
+<td>
+${ticket.assignee}
+</td>
+
+<td>
+${ticket.dueDate || "-"}
+</td>
+
+<td>
+<span class="status ${statusClass}">
+${ticket.status}
+</span>
+</td>
+
+<td>
+<div class="row-actions">
+<button onclick="restoreTicket(${index})" class="btn-ghost">↩️ Restore</button>
+<button onclick="deleteTicketPermanently(${index})" class="btn-danger">Delete</button>
+</div>
+</td>
+
+</tr>
+`;
+
+    });
+
+}
+
+function deleteAllArchivedTickets(){
+
+    const archivedCount=tickets.filter(t=>t.archived).length;
+
+    if(archivedCount===0){
+        alert("Tidak ada ticket arsip yang dapat dihapus");
+        return;
+    }
+
+    if(confirm("Hapus SEMUA ticket di arsip secara permanen? Tindakan ini tidak bisa dibatalkan.")){
+        tickets=tickets.filter(t=>!t.archived);
+        tickets.forEach(function(ticket,i){
+            ticket.id=i+1;
+        });
+        render();updateDashboard();renderArchive();
+    }
+
+}
+
+function archiveAllTickets(){
+
+    const activeCount=tickets.filter(t=>!t.archived).length;
+
+    if(activeCount===0){
+        alert("Tidak ada ticket aktif yang dapat diarsipkan");
+        return;
+    }
+
+    if(confirm("Arsipkan SEMUA ticket aktif?")){
+        tickets.forEach(function(ticket){
+            if(!ticket.archived) ticket.archived=true;
+        });
+        render();updateDashboard();
+    }
+}
+
+function login(){
+
+    const username=document.getElementById("username").value;
+    const password=document.getElementById("password").value;
+
+    let user=users.find(function(item){
+
+        return item.username==username &&
+               item.password==password;
+
+    });
+
+    if(user){
+
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("app").style.display="block";
+        loadAssignee();
+        renderAssignee();
+        showDashboard();
+
+    }else{
+
+        alert("Username atau Password salah");
+
+    }
+
+}
+
+function register(){
+
+    const username=document.getElementById("regUsername").value;
+    const password=document.getElementById("regPassword").value;
+    const confirm=document.getElementById("regConfirm").value;
+
+    if(username=="" || password==""){
+
+        alert("Semua field wajib diisi");
+        return;
+
+    }
+
+    if(password.length < 6){
+
+        alert("Password minimal 6 karakter");
+        return;
+
+    }
+
+    if(password!=confirm){
+
+        alert("Password tidak sama");
+        return;
+
+    }
+
+    let sudahAda=users.find(user=>user.username==username);
+
+    if(sudahAda){
+
+        alert("Username sudah digunakan");
+        return;
+
+    }
+
+    users.push({
+        username:username,
+        password:password
+    });
+
+    alert("Registrasi berhasil");
+
+    document.getElementById("regUsername").value="";
+    document.getElementById("regPassword").value="";
+    document.getElementById("regConfirm").value="";
+
+    backLogin();
+
+}
+
+function showRegister(){
+
+    document.getElementById("loginPage").style.display="none";
+
+    document.getElementById("registerPage").style.display="flex";
+
+}
+
+function backLogin(){
+
+    document.getElementById("registerPage").style.display="none";
+
+    document.getElementById("loginPage").style.display="flex";
+
+}
+
+function logout(){
+
+    let konfirmasi = confirm("Apakah Anda yakin ingin logout?");
+
+    if(konfirmasi){
+
+        // Bersihkan input login
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+
+        // Sembunyikan aplikasi
+        document.getElementById("app").style.display = "none";
+
+        // Tampilkan halaman login
+        document.getElementById("loginPage").style.display = "flex";
+
+    }
+
+}
+
+
+function updateDashboard(){const active=tickets.filter(t=>!t.archived);document.getElementById("totalTicket").innerText=active.length;document.getElementById("highTicket").innerText=active.filter(t=>t.priority=="High").length;document.getElementById("mediumTicket").innerText=active.filter(t=>t.priority=="Medium").length;document.getElementById("lowTicket").innerText=active.filter(t=>t.priority=="Low").length;}
+function hideAllPages(){
+    document.getElementById("dashboardPage").style.display="none";
+    document.getElementById("ticketPage").style.display="none";
+    document.getElementById("ticketListPage").style.display="none";
+    document.getElementById("assigneePage").style.display="none";
+    document.getElementById("archivePage").style.display="none";
+}
+function showDashboard(){hideAllPages();document.getElementById("dashboardPage").style.display="block";updateDashboard();setActiveNav(0);}
+function showCreate(){hideAllPages();document.getElementById("ticketPage").style.display="block";setActiveNav(1);}
+
+function showTicketList(){hideAllPages();document.getElementById("ticketListPage").style.display="block";render();setActiveNav(2);}
+
+function showAssignee(){hideAllPages();document.getElementById("assigneePage").style.display="block";renderAssignee();setActiveNav(4);}
+
+function showArchive(){hideAllPages();document.getElementById("archivePage").style.display="block";renderArchive();setActiveNav(3);}
+
+function setActiveNav(i){
+    document.querySelectorAll('.nav-item').forEach(function(el,idx){
+        el.classList.toggle('active', idx===i);
+    });
+}
+
+function addAssignee(){
+
+    const nama=document.getElementById("newAssignee").value.trim();
+    if(nama==""){alert("Nama tidak boleh kosong");return;}
+    if(editAssigneeIndex>=0){
+        const oldName=assignees[editAssigneeIndex];
+        assignees[editAssigneeIndex]=nama;
+        tickets.forEach(t=>{if(t.assignee===oldName)t.assignee=nama;});
+        editAssigneeIndex=-1;
+        document.getElementById("assigneeBtn").innerHTML="➕ Add Person";
+    }else{
+        if(assignees.includes(nama)){alert("Nama sudah ada");return;}
+        assignees.push(nama);
+    }
+    document.getElementById("newAssignee").value="";
+    loadAssignee();renderAssignee();render();
+}
+
+function initials(name){
+    return name.trim().split(/\s+/).map(w=>w[0]).join('').substring(0,2).toUpperCase();
+}
+
+function renderAssignee(){
+
+    const table=document.getElementById("assigneeTable");
+
+    table.innerHTML="";
+
+    assignees.forEach(function(person,index){
+
+        table.innerHTML+=`
+
+        <tr>
+
+            <td>${index+1}</td>
+
+            <td><div class="avatar-name"><span class="avatar">${initials(person)}</span>${person}</div></td>
+
+            <td>
+
+                <div class="row-actions">
+<button onclick="editAssignee(${index})" class="btn-warn">Edit</button>
+<button onclick="deleteAssignee(${index})" class="btn-danger">
+
+                    Delete
+
+                </button>
+</div>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+function editAssignee(index){editAssigneeIndex=index;document.getElementById("newAssignee").value=assignees[index];document.getElementById("assigneeBtn").innerHTML="💾 Update Person";}
+
+function deleteAssignee(index){
+
+    if(confirm("Hapus person ini?")){
+
+        assignees.splice(index,1);
+
+        loadAssignee();
+
+        renderAssignee();
+
+    }
+
+}
+
+loadAssignee();
+render();updateDashboard();
+
+
+function toggleDarkMode(){
+ const d=document.body.classList.toggle('dark');
+ const b=document.getElementById('darkBtn');
+ if(b)b.textContent=d?'☀️ Light Mode':'🌙 Dark Mode';
+ localStorage.setItem('theme',d?'dark':'light');
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ if(localStorage.getItem('theme')==='dark'){
+   document.body.classList.add('dark');
+   const b=document.getElementById('darkBtn');
+   if(b)b.textContent='☀️ Light Mode';
+ }
+ setActiveNav(0);
+});
+
+</script>
+
+</body>
+</html>
